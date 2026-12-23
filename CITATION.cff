@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use MAP, please cite our ICLR 2025 paper."
+title: "MAP: Multi-Human-Value Alignment Palette"
+type: software
+license: MIT
+url: "https://wang8740.github.io/MAP/"
+repository-code: "https://github.com/wang8740/MAP"
+authors:
+  - family-names: Wang
+    given-names: Xinran
+    orcid: "https://orcid.org/0000-0003-1120-8248"
+keywords:
+  - language model alignment
+  - post-training
+  - multi-objective optimization
+  - human feedback
+preferred-citation:
+  type: conference-paper
+  title: "MAP: Multi-Human-Value Alignment Palette"
+  collection-title: "International Conference on Learning Representations"
+  year: 2025
+  start: 81284
+  end: 81313
+  url: "https://proceedings.iclr.cc/paper_files/paper/2025/hash/ca549a1547bc8e8ca2df968aeaf57715-Abstract-Conference.html"
+  authors:
+    - family-names: Wang
+      given-names: Xinran
+      orcid: "https://orcid.org/0000-0003-1120-8248"
+    - family-names: Le
+      given-names: Qi
+    - family-names: Ahmed
+      given-names: Ammar
+    - family-names: Diao
+      given-names: Enmao
+    - family-names: Zhou
+      given-names: Yi
+    - family-names: Baracaldo
+      given-names: Nathalie
+    - family-names: Ding
+      given-names: Jie
+    - family-names: Anwar
+      given-names: Ali

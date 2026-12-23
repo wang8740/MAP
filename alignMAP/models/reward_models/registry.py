@@ -23,9 +23,11 @@ def register_reward_model(name: Optional[str] = None):
         Callable: Decorator function
     
     Example:
-        @register_reward_model("my_model")
-        class MyRewardModel(BaseRewardModel):
-            ...
+        .. code-block:: python
+
+            @register_reward_model("my_model")
+            class MyRewardModel(BaseRewardModel):
+                ...
     """
     def decorator(cls):
         model_name = name or cls.__name__
@@ -52,9 +54,11 @@ def register_reward_function(name: str):
         Callable: Decorator function
     
     Example:
-        @register_reward_function("my_function_model")
-        def my_reward_fn(texts, prompts, kwargs):
-            ...
+        .. code-block:: python
+
+            @register_reward_function("my_function_model")
+            def my_reward_fn(texts, prompts, kwargs):
+                ...
     """
     def decorator(func):
         @wraps(func)

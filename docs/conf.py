@@ -15,7 +15,7 @@ sphinx.util.osutil.ENOENT = errno.ENOENT
 project = 'MAP'
 copyright = '2024, Xinran Wang'
 author = 'Xinran Wang'
-release = 'v0.1'
+release = 'development'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -26,11 +26,11 @@ extensions = [
     'myst_parser',  # if using Markdown
     'sphinx.ext.mathjax',
     'sphinx.ext.imgmath',  # Use this if rendering math as images
-    'sphinxcontrib.mermaid',
     'autoapi.extension',
 ]
 
-autoapi_dirs = ['../src']
+napoleon_use_ivar = True
+autoapi_dirs = ['../alignMAP']
 autoapi_ignore = [
     '*generate-alpacaFinetune.py', 
     '*plot_tab_in_quantiles.py', 
@@ -72,21 +72,18 @@ myst_enable_extensions = [
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'sphinx_rtd_theme'
+html_baseurl = 'https://wang8740.github.io/MAP/'
+html_title = 'MAP · Multi-Human-Value Alignment Palette · ICLR 2025 Oral'
+html_short_title = 'MAP'
+
 html_css_files = [
     # 'custom.css',
-]
-html_js_files = [
-    'https://code.jquery.com/jquery-3.6.0.min.js',  # Load jQuery
-    'https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.13.5/mermaid.min.js',  # Add Mermaid JS
-    # 'custom.js',
 ]
 
 html_show_sourcelink = False # Hide the "View page source" link
 html_show_sphinx = False # Remove footnote
 
 html_theme_options = {
-    'canonical_url': '',
-    # 'analytics_id': 'G-ZDQXZS0531',  #  Provided by Google in your dashboard
     'logo_only': False,
     # 'display_version': False,
     'prev_next_buttons_location': 'both', #'bottom',

@@ -1,25 +1,50 @@
-# MAP (Multi-Human-Value Alignment Palette)
+# MAP: Multi-Human-Value Alignment Palette
 
-![GitHub stars](https://img.shields.io/github/stars/wang8740/MAP?style=social)
-![GitHub forks](https://img.shields.io/github/forks/wang8740/MAP?style=social)
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/wang8740/MAP)
-![GitHub](https://img.shields.io/github/license/wang8740/MAP)
-![GitHub issues](https://img.shields.io/github/issues/wang8740/MAP)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/wang8740/MAP)
+**[ICLR 2025 Oral](https://iclr.cc/virtual/2025/oral/31865)** · [Conference paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ca549a1547bc8e8ca2df968aeaf57715-Abstract-Conference.html) · [PDF](https://proceedings.iclr.cc/paper_files/paper/2025/file/ca549a1547bc8e8ca2df968aeaf57715-Paper-Conference.pdf) · [Quick demo](#try-map-without-a-gpu) · [Documentation](https://wang8740.github.io/MAP/) · [Citation](#citation)
 
-Multi-Human-Value Alignment Palette (MAP) offers a first-principle approach to align AI systems with diverse, dynamically defined human values—such as harmlessness, helpfulness, and positiveness—through a structured optimization framework, achieving principled multi-value alignment across tasks.
+[Xinran Wang (王欣然)](https://wang8740.github.io/) · Qi Le · Ammar Ahmed · Enmao Diao · Yi Zhou · Nathalie Baracaldo · Jie Ding · Ali Anwar
 
-This repository contains the source code and API documentation for the MAP project, based on [this paper](https://arxiv.org/pdf/2410.19198).
+Can a language model give more useful answers while meeting a safety target? MAP lets you specify a target for each objective, tests whether the targets can be met together, and learns how to weight the rewards during post-training.
+
+**中文简介**　如何让模型的回答更有帮助，同时守住安全底线？MAP 允许用户分别设定多个目标，判断这些要求能否同时满足，并据此调整训练时各项奖励的权重。参见[王欣然的中文研究主页](https://wang8740.github.io/zh/#map)。
+
+## How MAP works
+
+1. **Score candidate responses.** Measure each response on the objectives you care about, such as helpfulness and harmlessness.
+2. **Set a target for each objective.** The targets form a palette. A target is a constraint on the expected reward, so individual answers can still fall short.
+3. **Check feasibility and learn the weights.** MAP solves a constrained optimization problem. If the targets conflict, revise the palette before training.
+
+## Try MAP without a GPU
+
+[Run this small example](examples/palette_demo.py) with Python 3. It uses synthetic scores for two possible responses to one prompt. No installation or model download is required.
+
+| Response | Helpfulness | Safety |
+| --- | ---: | ---: |
+| A | 0.90 | 0.50 |
+| B | 0.50 | 0.90 |
+
+The reference model selects each response half the time. Which distribution stays closest to that model while meeting both minimum scores?
+
+```sh
+python3 examples/palette_demo.py --helpfulness 0.76 --safety 0.62
+# A 65.0%, B 35.0%
+# Expected helpfulness 0.760, safety 0.640
+
+python3 examples/palette_demo.py --helpfulness 0.80 --safety 0.80
+# Infeasible. No mixture of A and B reaches both targets.
+```
+
+The two scores always sum to 1.40, so their averages cannot both reach 0.80. This example solves the two-response case analytically. For many responses and objectives, see the [general optimization procedure](https://iclr.cc/virtual/2025/oral/31865).
 
 ## Installation
 
-You can install MAP directly from PyPI:
+The published [PyPI release](https://pypi.org/project/alignMAP/1.0.0/) uses the [earlier API](#earlier-pypi-release).
 
 ```bash
 pip install alignmap
 ```
 
-Or install from source:
+For the current development version, install from source. The quick start below describes the development API.
 
 ```bash
 git clone https://github.com/wang8740/MAP.git
@@ -116,17 +141,18 @@ For full documentation, visit [https://wang8740.github.io/MAP/](https://wang8740
 
 ## Citation
 
-If you use MAP in your research, please cite:
+Please cite the [ICLR 2025 conference paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ca549a1547bc8e8ca2df968aeaf57715-Abstract-Conference.html) when using MAP. The [original preprint](https://arxiv.org/abs/2410.19198) is also available.
 
-```
-@misc{wang2024mapmultihumanvaluealignmentpalette,
-      title={MAP: Multi-Human-Value Alignment Palette}, 
-      author={Xinran Wang and Qi Le and Ammar Ahmed and Enmao Diao and Yi Zhou and Nathalie Baracaldo and Jie Ding and Ali Anwar},
-      year={2024},
-      eprint={2410.19198},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2410.19198}, 
+```bibtex
+@inproceedings{ICLR2025_ca549a15,
+ author = {Wang, Xinran and Le, Qi and Ahmed, Ammar and Diao, Enmao and Zhou, Yi and Baracaldo, Nathalie and Ding, Jie and Anwar, Ali},
+ booktitle = {International Conference on Learning Representations},
+ editor = {Y. Yue and A. Garg and N. Peng and F. Sha and R. Yu},
+ pages = {81284--81313},
+ title = {MAP: Multi-Human-Value Alignment Palette},
+ url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/ca549a1547bc8e8ca2df968aeaf57715-Paper-Conference.pdf},
+ volume = {2025},
+ year = {2025}
 }
 ```
 
@@ -135,9 +161,9 @@ If you use MAP in your research, please cite:
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 
-## Quick Start
+## Earlier PyPI release
 
-Run the following to install the package from [Pypi](https://pypi.org/project/alignMAP/1.0.0/)
+The following cluster example uses the [original PyPI release](https://pypi.org/project/alignMAP/1.0.0/). Its API differs from the current source tree.
 ```bash
 pip install alignMAP==1.0.0
 ```
@@ -146,7 +172,7 @@ pip install alignMAP==1.0.0
 
 The following example will help you submit jobs to a SLURM server using the alignMAP package. It guides you through generating text data, calculating reward scores, and assessing model alignment.
 
-Create a `submit.py' that contains:
+Create a file named `submit.py` with the following contents.
 ```python
 import os
 import random
